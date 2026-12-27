@@ -453,6 +453,7 @@ class GraphML:
         else:
             # prepend so that python types are created upon read (last entry wins)
             types = [
+                (np.bool_, "boolean"),
                 (np.float64, "float"),
                 (np.float32, "float"),
                 (np.float16, "float"),

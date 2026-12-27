@@ -1197,6 +1197,18 @@ class TestWriteGraphML(BaseGraphML):
         assert all(n1 == n2 for (n1, n2) in zip(H.nodes, J.nodes))
         assert all(e1 == e2 for (e1, e2) in zip(H.edges, J.edges))
 
+    def test_write_read_numpy_bool_graphml(self):
+        np = pytest.importorskip("numpy")
+        G = nx.Graph()
+        G.add_node("a", active=np.bool_(True))
+        G.add_node("b", active=np.bool_(False))
+        fh = io.BytesIO()
+        self.writer(G, fh)
+        fh.seek(0)
+        H = nx.read_graphml(fh)
+        assert H.nodes["a"]["active"] is True
+        assert H.nodes["b"]["active"] is False
+
     def test_write_read_attribute_numeric_type_graphml(self):
         from xml.etree.ElementTree import parse
 
